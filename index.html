@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color Botal</title>
+<meta name="claude:search" content="Color Botal is a colour sort puzzle game. Pour coloured liquid between glass bottles until every bottle holds one colour. It has a normal mode, a timed mode with extra tokens, a same-phone face-to-face mode, a leaderboard and settings. Similar to water sort or ball sort games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1ff;--bgi:linear-gradient(160deg,#ffd1e6,#cfe0ff 50%,#c9f7e0);--pn:#fff;--tx:#241b4d;--ac:#e8a100;--ln:rgba(36,27,77,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122b;--bgi:linear-gradient(160deg,#3a1670,#12306b 50%,#0f4a4a);--pn:#221d44;--tx:#f3efff;--ac:#ffcf5c;--ln:rgba(255,255,255,.35)}}
+:root[data-theme="dark"]{--bg:#15122b;--bgi:linear-gradient(160deg,#3a1670,#12306b 50%,#0f4a4a);--pn:#221d44;--tx:#f3efff;--ac:#ffcf5c;--ln:rgba(255,255,255,.35)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{touch-action:manipulation;overscroll-behavior:none;background-color:var(--bg);background-image:var(--bgi);background-attachment:fixed;color:var(--tx);font-family:"Baloo 2",system-ui,sans-serif;font-size:17px}
+[hidden]{display:none!important}
+button{font:inherit;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-radius:14px;padding:10px 16px}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--ac)}
+.scr{height:100%;display:flex;flex-direction:column;align-items:center;padding:12px;max-width:520px;margin:0 auto}
+#home{justify-content:center;gap:12px;text-align:center}
+#home h1{font-size:44px;margin:0;line-height:1}
+#home button{width:80%;font-size:20px}
+#home .main{background:var(--ac);color:#241b4d;border-color:var(--ac);font-size:26px;padding:14px}
+#gear{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;width:auto!important;font-size:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+.bar div{display:flex;gap:8px;align-items:center}
+#hp{font-size:18px;min-height:26px}
+#er{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+#er code{display:block;max-width:100%;overflow-wrap:anywhere;font-size:13px;opacity:.8}
+#boards{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-height:0}
+.bd{touch-action:manipulation;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
+.bt{width:44px;height:150px;border:2px solid var(--ln);border-top-color:transparent;border-radius:6px 6px 20px 20px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 35%,rgba(0,0,0,.14));box-shadow:0 8px 14px rgba(0,0,0,.28);display:flex;flex-direction:column-reverse;overflow:hidden;transition:transform .15s;position:relative}
+.bt i{height:25%;font-style:normal;text-align:center;font-size:14px;line-height:34px;color:rgba(0,0,0,.55)}
+.bt.up{transform:translateY(-16px)}
+.bt::before{content:"";position:absolute;left:5px;top:6px;bottom:16px;width:5px;border-radius:4px;background:rgba(255,255,255,.55);z-index:2}
+.bt i{position:relative}
+.bt i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0) 38%,rgba(0,0,0,.3))}
+.bt.hi{border-color:var(--ac);box-shadow:0 0 12px var(--ac)}
+.bt.lk::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,18,43,.55);font-size:20px}
+.v #boards{gap:24px;justify-content:space-around;padding:0}.v .bd{gap:8px}.v .bt{width:32px;height:80px}.v .bt i{line-height:20px;font-size:10px}
+#b1{transform:rotate(180deg)}
+#bottom{display:flex;gap:8px;width:100%;justify-content:center;padding-top:8px}
+#bottom button{flex:1;padding:10px 4px;font-size:15px}
+#md{position:absolute;inset:0;background:rgba(10,8,25,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.card{background:var(--pn);border-radius:20px;padding:20px;width:100%;max-width:340px;text-align:center}
+.card h2{margin:0 0 6px;font-size:30px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.card input{font:inherit;width:100%;padding:10px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx)}
+.me{color:var(--ac);font-weight:700}
+.ls{list-style:none;padding:0;margin:0;text-align:left}.ls li{display:flex;justify-content:space-between;padding:3px 0}
+#ts{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:6px 14px;border-radius:20px;z-index:6}
+@media (prefers-reduced-motion:reduce){.bt{transition:none}}
+</style>
+</head>
+<body>
+<div id="sp" role="img" aria-label="Nova Play Studio"></div>
+<style>
+#sp{position:fixed;inset:0;z-index:20;background:#1b1464;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;animation:spo .5s 2.6s forwards}
+#sp div{display:flex;gap:4px}
+#sp b{font-size:min(20vw,92px);line-height:1.1;-webkit-text-stroke:2px #fff;animation:spi .5s both}
+#sp div:last-child b{font-size:min(13vw,62px)}
+@keyframes spi{from{opacity:0;transform:translateY(-60px)}}
+@keyframes spo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#sp b{animation:none}}
+</style>
+<script>
+(function(){var c=['#ff5a5f','#ffd23f','#3bceac','#4cc9f0','#ff9f1c','#f15bb5'],n=0;['NOVA','PLAY','STUDIO'].forEach(function(w){var r=document.createElement('div');w.split('').forEach(function(l){var b=document.createElement('b');b.textContent=l;b.style.color=c[n%6];b.style.rotate=[-12,9,-6,12,-9,7][n%6]+'deg';b.style.animationDelay=n*.08+'s';n++;r.appendChild(b)});document.getElementById('sp').appendChild(r)})})();
+</script>
+<div id="home" class="scr">
+ <button id="gear" aria-label="Settings">⚙️</button>
+ <h1>Color<br>Botal</h1>
+ <div id="rk"></div>
+ <button class="main" data-m="n">Play</button>
+ <button data-m="t">Timed mode</button>
+ <button data-m="v">Face to face</button>
+ <button id="mp">Multiplayer</button>
+ <button id="lb">Leaderboard</button>
+</div>
+<div id="play" class="scr" hidden>
+ <div class="bar">
+  <div><button id="back" aria-label="Back">←</button><b id="lv"></b></div>
+  <div><span id="tm"></span><span id="tk"></span><span id="cn"></span></div>
+ </div>
+ <div id="hp"></div>
+ <div id="boards"><div id="b1" class="bd" hidden></div><div id="b2" class="bd"></div></div>
+ <div id="bottom">
+  <button id="un">↶ Undo</button><button id="rs">⟲ Restart</button><button id="xb">＋ Bottle</button><button id="ht">💡 Hint</button>
+ </div>
+</div>
+<div id="md" hidden></div>
+<div id="ts" hidden></div>
+<div id="er" hidden><h2>Something went wrong</h2><p>The game could not run. Tap Reload. If it keeps happening, tap Reset progress.</p><code id="em"></code><div class="row"><button id="rl">Reload</button> <button id="rz">Reset progress</button></div></div>
+<script>
+function showErr(m){var d=document.getElementById('er');if(!d)return;d.hidden=false;document.getElementById('em').textContent=String(m||'Unknown error')}
+window.addEventListener('error',function(e){showErr(e.message)});
+window.addEventListener('unhandledrejection',function(e){showErr(e.reason)});
+document.getElementById('rl').addEventListener('click',function(){location.reload()});
+document.getElementById('rz').addEventListener('click',function(){try{localStorage.removeItem('cb')}catch(e){}location.reload()});
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const C=['#ef4444','#3b82f6','#22c55e','#facc15','#a855f7','#fb923c','#14b8a6','#ec4899'],SY='●▲■◆★✚♥✖';
+const RV=[['Ayesha',4200],['Bilal',3600],['Hamza',3100],['Sana',2600],['Usman',2100],['Zara',1600],['Ali',1100],['Noor',600],['Fahad',200]];
+let S={hp:3,hpAt:0,name:'',coins:0,lvl:1,tl:1,score:0,snd:1,vib:1,theme:'',cb:0,day:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cb')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('cb',JSON.stringify(S))}catch(e){}};
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+const HR=72e5;function jingle(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*140))}
+function regen(){const n=Date.now();while(S.hp<3&&S.hpAt&&n>=S.hpAt){S.hp++;S.hpAt=S.hp<3?S.hpAt+HR:0}if(S.hp>=3)S.hpAt=0}
+function lose1(){regen();if(S.hp<1)return;if(S.hp==3)S.hpAt=Date.now()+HR;S.hp--;save()}
+function hpTxt(){regen();return '❤️'.repeat(S.hp)+'🖤'.repeat(3-S.hp)}
+function nxt(){const t=Math.max(1,Math.ceil((S.hpAt-Date.now())/6e4));return Math.floor(t/60)+'h '+t%60+'m'}
+let G={},AC;
+function beep(f,d=.08){if(!S.snd)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.1;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function buzz(){if(S.vib&&navigator.vibrate)navigator.vibrate(20)}
+function toast(t){const e=$('#ts');e.textContent=t;e.hidden=0;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=1,1500)}
+function m(h,b){const d=$('#md');d.innerHTML=`<div class="card">${h}<div class="row">${b.map((x,i)=>`<button data-k="${i}">${x[0]}</button>`).join('')}</div></div>`;d.hidden=0;d.onclick=e=>{const k=e.target.dataset.k;if(k!=null){d.hidden=1;b[k][1]&&b[k][1]()}}}
+function show(s){$('#home').hidden=s!='home';$('#play').hidden=s!='play';if(s=='home'){clearInterval(G.iv);home()}}
+const rank=()=>1+RV.filter(r=>r[1]>S.score).length;
+function home(){$('#rk').innerHTML=`${S.name||''} · World rank #${rank()} · 🪙 ${S.coins}<br>${hpTxt()}${S.hp<3?' · next in '+nxt():''}`}
+function gen(n,v){const nc=Math.min(3+Math.ceil(n/2),8),lk=v?0:n>=7?2:n>=3?1:0;let p=[];for(let c=0;c<nc;c++)for(let i=0;i<4;i++)p.push(c);p.sort(()=>Math.random()-.5);const b=[];for(let i=0;i<nc;i++)b.push(p.slice(i*4,i*4+4));b.push([],[]);for(let i=0;i<lk;i++)b.push([]);return{b,lk,nc}}
+class Board{
+ constructor(el,L,o){this.el=el;this.o=o;this.b=L.b.map(x=>[...x]);this.lock=L.b.map((_,i)=>i>=L.b.length-L.lk);this.sel=-1;this.h=[];this.done=0;this.draw();el.onpointerdown=e=>{const t=e.target.closest('.bt');if(t&&!this.done&&!this.busy)this.tap(+t.dataset.i)}}
+ draw(hi=[]){this.el.innerHTML=this.b.map((x,i)=>`<div class="bt${this.sel==i?' up':''}${hi.includes(i)?' hi':''}${this.lock[i]?' lk':''}" data-i="${i}">${x.map(c=>`<i style="background:${C[c]}">${S.cb?SY[c]:''}</i>`).join('')}</div>`).join('')}
+ can(a,b){const A=this.b[a],B=this.b[b];return a!=b&&A.length&&B.length<4&&!this.lock[a]&&!this.lock[b]&&(!B.length||B[B.length-1]==A[A.length-1])}
+ tap(i){if(this.lock[i]){this.o.unlock&&this.o.unlock(i);return}
+  if(this.sel<0){if(this.b[i].length){this.sel=i;beep(620,.04)}}
+  else if(this.sel==i)this.sel=-1;
+  else{const a=this.sel;this.sel=-1;if(this.can(a,i)){this.pour(a,i);return}}
+  this.draw()}
+ move(a,b){G.moved=1;this.h.push(JSON.stringify([this.b,this.lock]));const A=this.b[a],B=this.b[b],c=A[A.length-1];while(A.length&&B.length<4&&A[A.length-1]==c)B.push(A.pop());beep(440);buzz();
+  if(this.b.every(x=>!x.length||(x.length==4&&x.every(y=>y==x[0])))){this.done=1;this.draw();setTimeout(()=>this.o.win(),350)}}
+ pour(a,b){const e=this.el.children[a],t=this.el.children[b];this.busy=1;const dx=t.offsetLeft-e.offsetLeft,dy=t.offsetTop-e.offsetTop-(G.mode=='v'?18:40);e.style.transition='transform .28s';e.style.zIndex=3;e.style.transform=`translate(${dx}px,${dy}px) rotate(${dx>=0?65:-65}deg)`;beep(300,.2);setTimeout(()=>{this.busy=0;this.move(a,b);this.draw()},300)}
+ undo(){if(!this.h.length)return 0;[this.b,this.lock]=JSON.parse(this.h.pop());this.sel=-1;this.draw();return 1}
+ hint(){const n=this.b.length;for(const pass of[1,0])for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(this.can(a,b)){const A=this.b[a],uni=A.every(x=>x==A[0]);if(pass&&(!this.b[b].length||(uni&&!this.b[b].length)))continue;if(!pass&&uni)continue;this.draw([a,b]);return 1}return 0}
+}
+function start(mode){if(!S.tut&&mode!='v'){S.tut=1;save();return m('<h2>How to play</h2><p>Tap a bottle, then tap another to pour. You can pour onto the same colour or into an empty bottle. Make every bottle one colour.</p>',[['Got it',()=>start(mode)]])}regen();if(mode!='v'&&S.hp<1)return m(`<h2>No health</h2><p>${hpTxt()}<br>Next health in ${nxt()}</p>`,[['OK']]);clearInterval(G.iv);G={mode,lvl:mode=='t'?S.tl:S.lvl};show('play');$('#play').className='scr'+(mode=='v'?' v':'');['#un','#rs','#xb','#ht','#tk','#tm'].forEach(s=>$(s).hidden=mode=='v'&&s!='#rs'&&true);$('#tm').hidden=mode!='t';$('#b1').hidden=mode!='v';next()}
+function next(){clearInterval(G.iv);G.moved=0;G.tok=G.mode=='t'?10:5;G.free=2;G.xb=0;const L=gen(G.mode=='v'?5:G.lvl,G.mode=='v');G.L=L;
+ if(G.mode=='v'){G.b1=new Board($('#b1'),L,{win:()=>vw(2)});G.b=new Board($('#b2'),L,{win:()=>vw(1)})}
+ else G.b=new Board($('#b2'),L,{win:won,unlock:unl});
+ if(G.mode=='t'){G.time=Math.min(90,60+7*(L.nc-4));G.iv=setInterval(()=>{G.time--;hud();if(G.time<=5&&G.time>0)beep(900,.05);if(G.time<=0){clearInterval(G.iv);G.b.done=1;m('<h2>Time up</h2><p>Try this level again.</p>',[['Retry',next],['Home',()=>show('home')]])}},1000)}
+ hud()}
+function hud(){$('#hp').textContent=G.mode=='v'?'':hpTxt();$('#lv').textContent=G.mode=='v'?'Face to face':'Level '+G.lvl;$('#tk').textContent='🎟 '+G.tok;$('#cn').textContent='🪙 '+S.coins;$('#tm').textContent='⏱ '+(G.time||0)+'s'}
+function won(){jingle();clearInterval(G.iv);S.coins+=10;S.score+=100+(G.mode=='t'?G.time*5:G.tok*5);G.mode=='t'?S.tl++:S.lvl++;G.lvl++;save();hud();m('<h2>You Win</h2><p>+10 coins</p>',[['Next',next],['Home',()=>show('home')]])}
+function vw(p){jingle();m(`<h2>Player ${p} wins</h2>`,[['Play again',next],['Home',()=>show('home')]])}
+function unl(i){m('<p>Unlock this bottle for 1 token?</p>',[['Yes',()=>{if(G.tok<1)return toast('No tokens left');G.tok--;G.b.lock[i]=false;G.b.draw();hud()}],['No']])}
+$('#un').onclick=()=>{if(G.tok<1)return toast('No tokens left');if(G.b.undo()){G.tok--;hud()}};
+$('#rs').onclick=()=>{G.b=new Board($('#b2'),G.L,G.mode=='v'?{win:()=>vw(1)}:{win:won,unlock:unl});if(G.mode=='v')G.b1=new Board($('#b1'),G.L,{win:()=>vw(2)})};
+$('#xb').onclick=()=>{if(G.xb)return toast('Only one extra bottle per level');if(G.tok<1)return toast('No tokens left');G.xb=1;G.tok--;G.b.b.push([]);G.b.lock.push(false);G.b.draw();hud()};
+$('#ht').onclick=()=>{if(G.free>0)G.free--;else if(G.tok>0)G.tok--;else return toast('No tokens left');if(!G.b.hint())toast('No useful move');else toast(G.free>0?G.free+' free hints left':'Hint used');hud()};
+$('#back').onclick=()=>{if(G.mode=='v'||G.b.done||!G.moved)return m('<h2>Leave game?</h2>',[['Yes',()=>show('home')],['No']]);m('<h2>Leave game?</h2><p>You will lose 1 health ❤️</p>',[['Yes',()=>{lose1();show('home')}],['No']])};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+$('#mp').onclick=()=>m('<h2>Multiplayer</h2><p>Coming soon</p>',[['OK']]);
+$('#lb').onclick=()=>{const l=[...RV,[S.name||'You',S.score,1]].sort((a,b)=>b[1]-a[1]).slice(0,10);m(`<h2>Leaderboard</h2><ul class="ls">${l.map((r,i)=>`<li class="${r[2]?'me':''}"><span>${i+1}. ${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul><small>Sample rivals until online ranking is added.</small>`,[['Close']])};
+$('#gear').onclick=function set(){m('<h2>Settings</h2>',[[`Sound: ${S.snd?'On':'Off'}`,()=>{S.snd^=1;save();set()}],[`Vibration: ${S.vib?'On':'Off'}`,()=>{S.vib^=1;save();set()}],[`Theme: ${S.theme||'Auto'}`,()=>{S.theme=S.theme==''?'dark':S.theme=='dark'?'light':'';S.theme?document.documentElement.dataset.theme=S.theme:delete document.documentElement.dataset.theme;save();set()}],[`Colour symbols: ${S.cb?'On':'Off'}`,()=>{S.cb^=1;save();set()}],['Close']])};
+function nameAsk(){m('<h2>Your name</h2><input id="nm" maxlength="14" placeholder="Enter name">',[['Start',()=>{const v=$('#nm').value.trim();if(!v)return nameAsk();S.name=v;save();home()}]])}
+const td=new Date().toDateString();
+if(S.day!=td){S.day=td;if(S.name)S.coins+=20;save()}
+document.addEventListener('gesturestart',e=>e.preventDefault());home();setInterval(()=>{if(!$('#home').hidden)home()},30000);if(!S.name)nameAsk();
+</script>
+<script>
+// ===== AdMob (test IDs). Put your own IDs here before release =====
+(function(){
+const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob;
+if(!A)return;
+const FULL='ca-app-pub-3940256099942544/1033173712',REW='ca-app-pub-3940256099942544/5224354917',TEST=true;
+const ready=A.initialize().catch(()=>{});
+let wins=0;const oWon=won,oStart=start;
+async function full(){try{await ready;await A.prepareInterstitial({adId:FULL,isTesting:TEST});await A.showInterstitial()}catch(e){}}
+async function reward(){try{await ready;await A.prepareRewardVideoAd({adId:REW,isTesting:TEST});const r=await A.showRewardVideoAd();if(r){S.hp=Math.min(3,S.hp+1);if(S.hp>=3)S.hpAt=0;save();home();toast('+1 health')}}catch(e){toast('Ad not available')}}
+won=function(){oWon();if(++wins%3==0)full()};
+start=function(mode){regen();if(mode!='v'&&S.tut&&S.hp<1)return m('<h2>No health</h2><p>Watch an ad to get 1 health.</p>',[['Watch ad',reward],['Close']]);oStart(mode)};
+})();
+</script>
+</body>
+</html>
