@@ -222,7 +222,7 @@ button { border-radius:11px; padding:7px 10px; font-size:14px; border-width:1.5p
   <section class="mode-row">
     <button data-m="t" class="mode-card timed"><span>⏱️</span><b>Timed</b><small>Beat the clock</small></button>
     <button data-m="v" class="mode-card duo"><span>👥</span><b>2 Player</b><small>Play together</small></button>
-    <button id="mp" class="mode-card online"><span>🌐</span><b>Online</b><small>Coming soon</small></button>
+    <button id="mp" class="mode-card online"><span>🌐</span><b>Online</b><small>Play live</small></button>
   </section>
   <section class="quick-grid">
     <button id="dl" class="quick-card"><span>🎁</span><b>Daily Reward</b><small>Claim your gift</small></button>
@@ -309,7 +309,7 @@ $('#xb').onclick=()=>{if(G.xb)return toast('Only one extra bottle per level');if
 $('#ht').onclick=()=>{if(G.free>0)G.free--;else if(S.tok>0)S.tok--;else return toast('No tokens left');if(!G.b.hint())toast('No useful move');else toast(G.free>0?G.free+' free hints left':'Hint used');hud()};
 $('#back').onclick=()=>{if(G.mode=='v'||G.b.done||!G.moved)return m('<h2>Leave game?</h2>',[['Yes',()=>show('home')],['No']]);m('<h2>Leave game?</h2><p>You will lose 1 health ❤️</p>',[['Yes',()=>{lose1();show('home')}],['No']])};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
-$('#mp').onclick=()=>m('<h2>Multiplayer</h2><p>Coming soon</p>',[['OK']]);
+$('#mp').onclick=()=>m('<h2>Multiplayer</h2><p>Play live</p>',[['OK']]);
 $('#lb').onclick=()=>{const l=[...RV,[S.name||'You',S.score,1]].sort((a,b)=>b[1]-a[1]).slice(0,10);m(`<h2>Leaderboard</h2><ul class="ls">${l.map((r,i)=>`<li class="${r[2]?'me':''}"><span>${i+1}. ${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul><small>Sample rivals until online ranking is added.</small>`,[['Close']])};
 $('#gear').onclick=function set(){m('<h2>Settings</h2>',[[`Sound: ${S.snd?'On':'Off'}`,()=>{S.snd^=1;save();set()}],[`Vibration: ${S.vib?'On':'Off'}`,()=>{S.vib^=1;save();set()}],[`Theme: ${S.theme||'Auto'}`,()=>{S.theme=S.theme==''?'dark':S.theme=='dark'?'light':'';S.theme?document.documentElement.dataset.theme=S.theme:delete document.documentElement.dataset.theme;save();set()}],[`Colour symbols: ${S.cb?'On':'Off'}`,()=>{S.cb^=1;save();set()}],['Close']])};
 function nameAsk(){m('<h2>Your name</h2><input id="nm" maxlength="14" placeholder="Enter name">',[['Start',()=>{const v=$('#nm').value.trim();if(!v)return nameAsk();S.name=v;save();home()}]])}
@@ -571,7 +571,7 @@ r.onclick=function(e){if(G.mode==='v'){G.b=new Board($('#b2'),G.L,{win:()=>vw(1)
 #play.ai:not(.v) .bt{width:min(40px,10vw)!important;height:clamp(60px,12vh,96px)!important}
 #play.ai #b1{transform:none!important;rotate:none!important;opacity:.92;pointer-events:none;border-bottom:3px dashed #fff;padding-bottom:10px}
 #play.ai #b1::before{content:"🤖 Computer";width:100%;text-align:center;font-weight:700;color:#14213d}
-#play.ai #b2::before{content:"😺 Aap";width:100%;text-align:center;font-weight:700;color:#14213d}
+#play.ai #b2::before{content:"😺 You";width:100%;text-align:center;font-weight:700;color:#14213d}
 #play.ai #b1 .bt i{line-height:1;font-size:9px}
 </style>
 <script>
@@ -580,7 +580,7 @@ const done=b=>b.every(x=>!x.length||(x.length==4&&x.every(y=>y==x[0])));
 return (function go(b){if(done(b))return true;const k=b.map(x=>x.join()).sort().join('|');if(seen.has(k)||--left<0||path.length>200)return false;seen.add(k);
 for(let i=0;i<n;i++){const A=b[i];if(!A.length||(A.length==4&&A.every(y=>y==A[0])))continue;const c=A[A.length-1];for(let j=0;j<n;j++){const B=b[j];if(i==j||B.length>3||(B.length&&B[B.length-1]!=c)||(!B.length&&A.every(y=>y==c)))continue;const d=b.map(x=>x.slice());while(d[i].length&&d[j].length<4&&d[i][d[i].length-1]==c)d[j].push(d[i].pop());path.push([i,j]);if(go(d))return true;path.pop()}}return false})(start)?path:null}
 function aiSetup(){clearInterval(G.aiTimer);const L=G.L,open=L.b.length-L.lk;let path=aiSolve(L.b.map(x=>[...x]).slice(0,open),open),lk=L.lk;if(!path){path=aiSolve(L.b.map(x=>[...x]),L.b.length);lk=0}
-if(!path){toast('Is level par computer nahi khel sakta');return}
+if(!path){toast('The computer cannot play this level');return}
 $('#play').classList.add('ai');$('#b1').hidden=false;const bot=new Board($('#b1'),{...L,lk},{win:()=>{}});bot.el.onpointerdown=null;let k=0;const game=G;
 G.aiTimer=setInterval(()=>{if(G!==game||G.mode!=='ai'||$('#play').hidden)return clearInterval(G.aiTimer);if($('#play.paused')||!$('#md').hidden||G.b.done)return;const [i,j]=path[k++],A=bot.b[i],B=bot.b[j],c=A[A.length-1];while(A.length&&B.length<4&&A[A.length-1]==c)B.push(A.pop());bot.draw([i,j]);
 if(k>=path.length){clearInterval(G.aiTimer);G.b.done=1;m('<h2>Computer wins</h2>',[['Try again',aiBattle],['Home',()=>show('home')]])}},Math.max(1500,L.nc*15000/path.length))}
@@ -588,6 +588,48 @@ if(k>=path.length){clearInterval(G.aiTimer);G.b.done=1;m('<h2>Computer wins</h2>
 const n=next;next=function(){const was=G.mode==='ai';off();n();if(was)aiSetup()};
 const st=start;start=function(mode){clearInterval(G.aiTimer);off();st(mode)};
 const r=document.getElementById('rs'),old=r.onclick;r.onclick=function(e){old.call(this,e);if(G.mode==='ai')aiSetup()};})();
+</script>
+<style>
+#play.ai.net #b1::before{content:"👤 Opponent"}#play.net #bottom,#play.net #hp,#play.net #tm,#play.net #tk,#play.net #cn{display:none!important}
+#emo{display:flex;gap:6px;justify-content:center;padding-top:6px}#emo button{font-size:24px;flex:1}
+</style>
+<script>
+(function(){
+const CONF={apiKey:"AIzaSyCqZrapkZs56q3DhTJuiKeY6hnLO5IZf9g",authDomain:"color-botol.firebaseapp.com",projectId:"color-botol",appId:"1:782801874655:web:59aac0fd18e0a1984d436a"};
+let db,uid,ref,un,me,L,bot,over,seen=0;
+const load=f=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-'+f+'-compat.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+async function init(){if(uid)return;if(!window.firebase){await load('app');await load('auth');await load('firestore')}
+if(!firebase.apps.length)firebase.initializeApp(CONF);uid=(await firebase.auth().signInAnonymously()).user.uid;db=firebase.firestore()}
+const fail=e=>{console.log(e);m('<h2>Online</h2><p>'+(e&&e.code==='permission-denied'?'Online rules are not set up yet.':'Could not connect. Check your internet.')+'</p>',[['OK']])};
+function leave(){if(typeof waiting!=='undefined'&&waiting){stopWait();lobby().set({id:'',uid:'',at:0}).catch(()=>{})}if(un){un();un=null;if(!over)ref.update({[me+'q']:true}).catch(()=>{})}$('#play').classList.remove('ai','net');const e=$('#emo');if(e)e.remove()}
+let beat,waiting=0;
+const lobby=()=>db.collection('lobby').doc('waiting');
+function stopWait(){waiting=0;clearInterval(beat)}
+async function find(){try{m('<h2>Connecting…</h2>',[]);await init();const mine=db.collection('rooms').doc(),B=gen(5,1);
+const found=await db.runTransaction(async t=>{const w=(await t.get(lobby())).data();
+if(w&&w.id&&w.uid!==uid&&Date.now()-w.at<30000){const r=db.collection('rooms').doc(w.id),d=await t.get(r);if(d.exists&&!d.data().guest){t.update(r,{guest:uid});t.set(lobby(),{id:'',uid:'',at:0});return w.id}}
+t.set(mine,{host:uid,guest:'',L:JSON.stringify(B),h:'',g:'',win:'',at:Date.now()});t.set(lobby(),{id:mine.id,uid,at:Date.now()});return ''});
+if(found){me='g';ref=db.collection('rooms').doc(found)}else{me='h';ref=mine;waiting=1;beat=setInterval(()=>lobby().set({id:mine.id,uid,at:Date.now()}).catch(()=>{}),10000);
+m('<h2>Finding a player…</h2><p>Please wait.</p>',[['Cancel',leaveHome]])}listen()}catch(e){fail(e)}}
+function leaveHome(){leave();show('home')}
+function listen(){over=0;let begun=0;seen=0;un=ref.onSnapshot(d=>{const r=d.data();if(!r||!r.guest)return;const op=me=='h'?'g':'h';
+if(!begun){begun=1;stopWait();L=JSON.parse(r.L);begin()}
+if(r[op]){bot.b=JSON.parse(r[op]);bot.draw()}
+const em=r[op+'e'];if(em&&em.t!==seen){seen=em.t;toast('Opponent: '+em.x)}
+if(!over&&r[op+'q'])return end('Your opponent left. You win! 🏆');
+if(!over&&r.win)end(r.win===me?'You win! 🏆':'Opponent wins 😢')},fail)}
+function end(t){over=1;G.b.done=1;m('<h2>'+t+'</h2>',[['Home',leaveHome]])}
+function begin(){$('#md').hidden=true;show('play');clearInterval(G.iv);G={mode:'v',moved:0,L,off:3,cats:false};
+$('#play').classList.remove('v');$('#play').classList.add('ai','net');$('#boards').classList.remove('cats');$('#b1').hidden=false;
+bot=new Board($('#b1'),L,{win:()=>{}});bot.el.onpointerdown=null;
+G.b=new Board($('#b2'),L,{win:()=>{const room=ref;db.runTransaction(async t=>{const d=await t.get(room);if(!d.data().win)t.update(room,{win:me})}).catch(fail)}});
+const bar=document.createElement('div');bar.id='emo';['😂','😭','😎','😡','👍'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>ref.update({[me+'e']:{x,t:Date.now()}}).catch(()=>{});bar.appendChild(b)});$('#play').appendChild(bar);
+hud();$('#lv').textContent='Online'}
+const mv=Board.prototype.move;Board.prototype.move=function(a,b){mv.call(this,a,b);if($('#play').classList.contains('net')&&this===G.b)ref.update({[me]:JSON.stringify(this.b)}).catch(()=>{})};
+const sh=show;show=function(x){if(x!=='play')leave();sh(x)};
+const back=$('#back').onclick;$('#back').onclick=function(e){if($('#play').classList.contains('net'))return m('<h2>Leave match?</h2>',[['Yes',leaveHome],['No']]);back.call(this,e)};
+$('#mp').onclick=find;const sm=$('#mp small');if(sm)sm.textContent='Play live';
+})();
 </script>
 </body>
 </html>
